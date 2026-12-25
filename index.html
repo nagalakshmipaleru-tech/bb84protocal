@@ -485,6 +485,20 @@
     }
 
     drawBloch({ theta: 0, phi: 0, alpha: "1.000", beta: "0.000", p0: 100.0, p1: 0.0 });
+    window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const [csvRes, jsonRes] = await Promise.all([
+      fetch("./qkd_dataset.csv"),
+      fetch("./qkd_sample.json"),
+    ]);
+    const csvText = csvRes.ok ? await csvRes.text() : "";
+    const sampleJson = jsonRes.ok ? await jsonRes.json() : null;
+    window.bb84BenchmarkData = { csvText, sampleJson };
+    console.log("Benchmark files loaded", window.bb84BenchmarkData);
+  } catch (err) {
+    console.warn("Benchmark fetch skipped:", err);
+  }
+});
   </script>
 </body>
 </html>
